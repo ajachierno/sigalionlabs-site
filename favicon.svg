@@ -1,9 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
-  <rect width="48" height="48" rx="10" fill="#06080c"/>
-  <g fill="none" stroke="#7fd1c7" stroke-width="2.2" stroke-linecap="round">
-    <circle cx="24" cy="24" r="17"/>
-    <path d="M13 27c4 3.500 18 3.500 22 0"/>
-    <path d="M24 9v24"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1e123c"/>
+      <stop offset="1" stop-color="#461c5c"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="11" fill="url(#g)"/>
+  <rect x="10" y="22" width="7" height="16" rx="3.500" fill="#ff6fa8"/>
+  <rect x="20.500" y="14" width="7" height="24" rx="3.500" fill="#6fd0ff"/>
+  <rect x="31" y="18" width="7" height="20" rx="3.500" fill="#ffd36f"/>
+  <g fill="none" stroke="#f4efff" stroke-width="1.6">
+    <rect x="9" y="10" width="9" height="29" rx="4.500"/>
+    <rect x="19.500" y="10" width="9" height="29" rx="4.500"/>
+    <rect x="30" y="10" width="9" height="29" rx="4.500"/>
   </g>
-  <circle cx="24" cy="37.500" r="1.800" fill="#7fd1c7"/>
 </svg>

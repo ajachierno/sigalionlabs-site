@@ -1,5 +1,5 @@
-/* Sigalion Labs: the sliding deck, the text that resolves out of glyphs, and the veil behind it.
-   Plain JavaScript, no libraries, no network requests. */
+/* Sigalion Labs: the sliding deck, titles that resolve out of notes, tubes that sort themselves,
+   and the drifting notes behind it all. Plain JavaScript, no libraries, no network requests. */
 (function () {
   "use strict";
 
@@ -9,15 +9,17 @@
   if (!track || !panels.length) return;
 
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var GLYPHS = "ΑΒΓΔΕΖΗΘΙΚΛΜΝΞΟΠΡΣΤΥΦΧΨΩαβγδεζηθλμξπσφψω0123456789";
-  var HEX = "0123456789abcdef";
+  var COLORS = ["#ff6fa8", "#b48cff", "#6fd0ff", "#ffd36f", "#5fe0a0"];
+  var SHAPES = "♪♫♩♬●◆▲■";
+  var NOTES = "♪♫♩♬";
   var SLIDE_MS = reduced ? 1 : 950;
 
   body.classList.add("js");
 
   function pick(set) { return set.charAt(Math.floor(Math.random() * set.length)); }
+  function all(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
-  /* ---------- text that resolves out of glyphs ---------- */
+  /* ---------- titles that resolve out of notes ---------- */
 
   function scramble(el) {
     var final = el.getAttribute("data-final");
@@ -29,14 +31,14 @@
     if (reduced) { el.textContent = final; return; }
     if (el._scramble) cancelAnimationFrame(el._scramble);
     var start = performance.now();
-    var duration = 700 + final.length * 38;
+    var duration = 650 + final.length * 40;
     function frame(now) {
       var progress = Math.min(1, (now - start) / duration);
       var settled = Math.floor(progress * final.length);
       var out = "";
       for (var i = 0; i < final.length; i++) {
         var ch = final.charAt(i);
-        out += (i < settled || ch === " ") ? ch : pick(GLYPHS);
+        out += (i < settled || ch === " ") ? ch : pick(SHAPES);
       }
       el.textContent = out;
       if (progress < 1) el._scramble = requestAnimationFrame(frame);
@@ -49,282 +51,211 @@
 
   var index = 0;
   var locked = false;
-  var links = Array.prototype.slice.call(document.querySelectorAll("[data-go]"));
-  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".index a"));
-  var prevButtons = Array.prototype.slice.call(document.querySelectorAll("[data-prev]"));
-  var nextButtons = Array.prototype.slice.call(document.querySelectorAll("[data-next]"));
+  var navLinks = all(".index a");
+  var prev = document.querySelector("[data-prev]");
+  var next = document.querySelector("[data-next]");
   var counter = document.getElementById("now");
   var wipe = document.querySelector(".wipe");
 
   function pad(n) { return n < 10 ? "0" + n : String(n); }
 
-  function render(direction, instant) {
+  function render(instant) {
     if (instant) track.style.transition = "none";
-    track.style.transform = "translate3d(" + (-index * 100) + "vw,0,0)";
+    track.style.transform = "translateX(" + (-index * 100) + "vw)";
     if (instant) { void track.offsetWidth; track.style.transition = ""; }
-
     panels.forEach(function (panel, i) {
-      var active = i === index;
-      panel.classList.toggle("is-active", active);
-      // Keep off-screen panels out of the tab order and away from screen readers.
-      if ("inert" in panel) panel.inert = !active;
-      panel.setAttribute("aria-hidden", active ? "false" : "true");
+      var on = i === index;
+      panel.classList.toggle("on", on);
+      panel.setAttribute("aria-hidden", on ? "false" : "true");
+      if (on) panel.removeAttribute("inert"); else panel.setAttribute("inert", "");
     });
-    navLinks.forEach(function (a) {
-      var on = Number(a.getAttribute("data-go")) === index;
-      a.classList.toggle("on", on);
-      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    navLinks.forEach(function (a, i) {
+      a.classList.toggle("on", i === index);
+      if (i === index) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
     });
-    prevButtons.forEach(function (b) { b.disabled = index === 0; });
-    nextButtons.forEach(function (b) { if (b.closest(".controls")) b.disabled = index === panels.length - 1; });
     if (counter) counter.textContent = pad(index + 1);
-
-    var active = panels[index];
-    var delay = instant ? 150 : 420;
+    if (prev) prev.disabled = index === 0;
+    if (next) next.disabled = index === panels.length - 1;
+    var current = panels[index];
     setTimeout(function () {
-      Array.prototype.forEach.call(active.querySelectorAll("[data-scramble]"), scramble);
-    }, delay);
-
-    if (wipe && !instant && !reduced && direction) {
-      wipe.classList.remove("run", "back");
-      void wipe.offsetWidth;
-      wipe.classList.add("run");
-      if (direction < 0) wipe.classList.add("back");
-    }
-
-    var id = active.id;
-    if (id && history.replaceState) history.replaceState(null, "", index === 0 ? location.pathname : "#" + id);
-    document.dispatchEvent(new CustomEvent("deck:change", { detail: { index: index, id: id } }));
+      if (panels[index] !== current) return;
+      all("[data-scramble]", current).forEach(scramble);
+      play(current.id);
+    }, instant ? 150 : 380);
   }
 
-  function go(target, instant) {
-    target = Math.max(0, Math.min(panels.length - 1, target));
-    if (target === index && !instant) return;
-    if (locked && !instant) return;
-    var direction = target > index ? 1 : target < index ? -1 : 0;
+  function go(target) {
+    if (locked || target < 0 || target >= panels.length || target === index) return;
+    locked = true;
     index = target;
-    if (!instant) {
-      locked = true;
-      setTimeout(function () { locked = false; }, SLIDE_MS + 120);
-    }
-    render(direction, instant);
+    if (wipe && !reduced) { wipe.classList.remove("go"); void wipe.offsetWidth; wipe.classList.add("go"); }
+    render(false);
+    if (history.replaceState) history.replaceState(null, "", "#" + panels[index].id);
+    setTimeout(function () { locked = false; }, SLIDE_MS + 80);
   }
 
-  links.forEach(function (a) {
+  all('a[href^="#"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
-      e.preventDefault();
-      go(Number(a.getAttribute("data-go")));
+      var target = document.getElementById(a.getAttribute("href").slice(1));
+      var i = panels.indexOf(target);
+      if (i >= 0) { e.preventDefault(); go(i); }
     });
   });
-  prevButtons.forEach(function (b) { b.addEventListener("click", function () { go(index - 1); }); });
-  nextButtons.forEach(function (b) { b.addEventListener("click", function () { go(index + 1); }); });
+  if (prev) prev.addEventListener("click", function () { go(index - 1); });
+  if (next) next.addEventListener("click", function () { go(index + 1); });
 
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    var key = e.key;
-    if (key === "ArrowRight" || key === "PageDown") { e.preventDefault(); go(index + 1); }
-    else if (key === "ArrowLeft" || key === "PageUp") { e.preventDefault(); go(index - 1); }
-    else if (key === "Home") { e.preventDefault(); go(0); }
-    else if (key === "End") { e.preventDefault(); go(panels.length - 1); }
+    if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); go(index + 1); }
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); go(index - 1); }
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(panels.length - 1);
   });
 
-  // Wheel: scroll inside a tall panel first; change panel only at its top or bottom edge.
-  var wheelSum = 0;
-  var wheelTimer = null;
+  /* The wheel scrolls a tall panel first, then moves to the next one. */
+  var wheelSum = 0, wheelTimer;
   window.addEventListener("wheel", function (e) {
-    var horizontal = Math.abs(e.deltaX) > Math.abs(e.deltaY);
-    var delta = horizontal ? e.deltaX : e.deltaY;
-    var scroller = panels[index].querySelector(".scroll");
-    if (!horizontal && scroller) {
-      var room = scroller.scrollHeight - scroller.clientHeight;
-      if (room > 2) {
-        var atTop = scroller.scrollTop <= 0;
-        var atBottom = scroller.scrollTop >= room - 1;
-        if ((delta > 0 && !atBottom) || (delta < 0 && !atTop)) return;
-      }
+    var p = panels[index];
+    if (p.scrollHeight > p.clientHeight + 4) {
+      var atBottom = p.scrollTop + p.clientHeight >= p.scrollHeight - 2;
+      var atTop = p.scrollTop <= 0;
+      if ((e.deltaY > 0 && !atBottom) || (e.deltaY < 0 && !atTop)) return;
     }
-    e.preventDefault();
-    if (locked) return;
-    wheelSum += delta;
+    wheelSum += e.deltaY + e.deltaX;
     clearTimeout(wheelTimer);
     wheelTimer = setTimeout(function () { wheelSum = 0; }, 160);
-    if (Math.abs(wheelSum) > 48) {
-      go(index + (wheelSum > 0 ? 1 : -1));
-      wheelSum = 0;
-    }
-  }, { passive: false });
+    if (wheelSum > 60) { wheelSum = 0; go(index + 1); }
+    else if (wheelSum < -60) { wheelSum = 0; go(index - 1); }
+  }, { passive: true });
 
-  // Touch: a sideways swipe changes panel; an up or down drag scrolls the panel.
-  var touch = null;
+  var touchX = 0, touchY = 0;
   window.addEventListener("touchstart", function (e) {
-    if (e.touches.length !== 1) { touch = null; return; }
-    touch = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: Date.now() };
+    touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
   }, { passive: true });
   window.addEventListener("touchend", function (e) {
-    if (!touch) return;
-    var end = e.changedTouches[0];
-    var dx = end.clientX - touch.x;
-    var dy = end.clientY - touch.y;
-    touch = null;
-    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) go(index + (dx < 0 ? 1 : -1));
+    var dx = e.changedTouches[0].clientX - touchX;
+    var dy = e.changedTouches[0].clientY - touchY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) go(index + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   function fromHash() {
-    var id = location.hash.replace("#", "");
-    for (var i = 0; i < panels.length; i++) if (panels[i].id === id) return i;
-    return 0;
+    var i = panels.indexOf(document.getElementById(location.hash.slice(1)));
+    return i >= 0 ? i : 0;
   }
   window.addEventListener("hashchange", function () { go(fromHash()); });
-  window.addEventListener("resize", function () { render(0, true); });
+  window.addEventListener("resize", function () { render(true); });
 
-  index = fromHash();
-  render(0, true);
+  /* ---------- tubes that sort themselves ---------- */
 
-  /* ---------- the wire: plaintext, sealed text, plaintext ---------- */
+  var timers = [];
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
 
-  var wireFrom = document.getElementById("wire-from");
-  var wireMid = document.getElementById("wire-mid");
-  var wireTo = document.getElementById("wire-to");
-  var LINES = ["Meet me where we said.", "Nine tonight. Come alone.", "Burn this after reading.", "The door will be open."];
-  var wireTimers = [];
-  var wireLine = 0;
-
-  function later(fn, ms) { wireTimers.push(setTimeout(fn, ms)); }
-  function stopWire() { wireTimers.forEach(clearTimeout); wireTimers = []; }
-  function sealed(length) {
-    var out = "";
-    for (var i = 0; i < length; i++) out += pick(HEX) + (i % 4 === 3 ? " " : "");
-    return out;
+  /* layers: [tube, color, slot] with slot 0 at the bottom */
+  function makeTubes(host, count, layers) {
+    host.innerHTML = "";
+    var tubes = [];
+    for (var i = 0; i < count; i++) {
+      var t = document.createElement("div");
+      t.className = "tube";
+      host.appendChild(t);
+      tubes.push(t);
+    }
+    layers.forEach(function (l) {
+      var s = document.createElement("span");
+      s.style.background = COLORS[l[1]];
+      s.style.bottom = (l[2] * 25) + "%";
+      tubes[l[0]].appendChild(s);
+    });
+    return tubes;
   }
 
-  function playWire() {
-    stopWire();
-    if (!wireFrom) return;
-    var text = LINES[wireLine % LINES.length];
-    wireLine++;
-    wireFrom.textContent = "";
-    wireMid.textContent = "";
-    wireTo.textContent = "";
-    if (reduced) {
-      wireFrom.textContent = text;
-      wireMid.textContent = sealed(96);
-      wireTo.textContent = text;
-      return;
+  function pour(tubes, from, to, slot) {
+    var s = tubes[from].lastChild;
+    if (!s) return;
+    tubes[to].appendChild(s);
+    s.style.bottom = (slot * 25) + "%";
+  }
+
+  function play(id) {
+    timers.forEach(clearTimeout);
+    timers = [];
+    var step = reduced ? 0 : 1;
+
+    if (id === "plays") {
+      var mini = document.getElementById("pour-demo");
+      var t = makeTubes(mini, 3, [[0, 0, 0], [0, 2, 1], [1, 2, 0], [1, 0, 1]]);
+      later(function () { pour(t, 0, 2, 0); }, 900 * step);
+      later(function () { pour(t, 1, 0, 1); }, 1900 * step);
+      all("#parts-demo .part").forEach(function (p, i) {
+        p.classList.remove("lit"); p.style.background = "";
+        later(function () { p.classList.add("lit"); p.style.background = p.getAttribute("data-color"); }, (1300 + i * 900) * step);
+      });
     }
-    var typed = 0;
-    (function type() {
-      typed++;
-      wireFrom.textContent = text.slice(0, typed);
-      if (typed < text.length) later(type, 46);
-      else later(seal, 520);
-    })();
-    function seal() {
-      var ticks = 0;
-      (function churn() {
-        ticks++;
-        wireMid.textContent = sealed(96);
-        if (ticks < 26) later(churn, 70);
-        else later(open, 200);
-      })();
-    }
-    function open() {
-      wireTo.setAttribute("data-final", text);
-      wireTo.textContent = text;
-      wireTo.removeAttribute("aria-label");
-      scramble(wireTo);
-      later(playWire, 4200);
+
+    if (id === "fair") {
+      var big = makeTubes(document.getElementById("sort-demo"), 4,
+        [[0, 0, 0], [0, 1, 1], [0, 0, 2], [1, 1, 0], [1, 0, 1], [1, 1, 2], [2, 2, 0], [2, 2, 1]]);
+      /* seven pours that end with every tube one color */
+      [[0, 3, 0], [1, 0, 2], [1, 3, 1], [0, 1, 1], [0, 1, 2], [3, 0, 1], [3, 0, 2]].forEach(function (m, i) {
+        later(function () { pour(big, m[0], m[1], m[2]); }, (800 + i * 850) * step);
+      });
     }
   }
 
-  document.addEventListener("deck:change", function (e) {
-    if (e.detail.id === "transit") setTimeout(playWire, 900);
-    else stopWire();
-  });
-  if (panels[index].id === "transit") setTimeout(playWire, 600);
+  /* ---------- drifting notes behind everything ---------- */
 
-  /* ---------- the veil: a field of glyphs that never settles ---------- */
+  var canvas = document.getElementById("notes");
+  if (canvas && canvas.getContext && !reduced) {
+    var ctx = canvas.getContext("2d");
+    var dots = [], dpr = 1, pointer = { x: -9999, y: -9999 }, running = true;
 
-  var canvas = document.getElementById("veil");
-  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
-  if (ctx) {
-    var CELL = 26;
-    var cols = 0, rows = 0, cells = [], dpr = 1;
-    var pointer = { x: -9999, y: -9999 };
-    var running = true;
-    var last = 0;
-
-    function size() {
+    var size = function () {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(window.innerWidth / CELL) + 1;
-      rows = Math.ceil(window.innerHeight / CELL) + 1;
-      cells = [];
-      for (var i = 0; i < cols * rows; i++) cells.push({ ch: pick(GLYPHS), heat: Math.random() * 0.12 });
-      draw();
-    }
-
-    function draw() {
-      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
-      ctx.font = "13px ui-monospace, 'Cascadia Mono', Menlo, Consolas, monospace";
-      ctx.textBaseline = "top";
-      for (var r = 0; r < rows; r++) {
-        for (var c = 0; c < cols; c++) {
-          var cell = cells[r * cols + c];
-          var x = c * CELL, y = r * CELL;
-          var dx = x - pointer.x, dy = y - pointer.y;
-          var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 230);
-          var alpha = 0.035 + cell.heat * 0.5 + near * 0.3;
-          if (alpha < 0.045) continue;
-          ctx.fillStyle = "rgba(127,209,199," + Math.min(0.62, alpha).toFixed(3) + ")";
-          ctx.fillText(cell.ch, x, y);
-        }
+      dots = [];
+      var n = Math.round(window.innerWidth * window.innerHeight / 9000);
+      for (var i = 0; i < n; i++) {
+        dots.push({
+          x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight,
+          v: 0.15 + Math.random() * 0.45, ch: pick(NOTES), c: COLORS[i % COLORS.length],
+          s: 12 + Math.random() * 14, ph: Math.random() * 6.28
+        });
       }
-    }
+    };
 
-    function tick(now) {
+    var tick = function (now) {
       if (!running) return;
-      if (now - last > 70) {
-        last = now;
-        var changes = Math.max(6, Math.floor(cells.length / 90));
-        for (var i = 0; i < changes; i++) {
-          var cell = cells[Math.floor(Math.random() * cells.length)];
-          cell.ch = pick(GLYPHS);
-          cell.heat = 0.35 + Math.random() * 0.65;
-        }
-        for (var j = 0; j < cells.length; j++) cells[j].heat *= 0.94;
-        draw();
+      var w = window.innerWidth, h = window.innerHeight;
+      ctx.clearRect(0, 0, w, h);
+      /* a soft pulse at 96 beats a minute */
+      var beat = Math.pow(Math.max(0, Math.sin(now / 1000 * Math.PI * 1.6)), 12);
+      for (var i = 0; i < dots.length; i++) {
+        var d = dots[i];
+        d.y -= d.v;
+        d.x += Math.sin(now / 1400 + d.ph) * 0.25;
+        if (d.y < -30) { d.y = h + 20; d.x = Math.random() * w; }
+        var dx = d.x - pointer.x, dy = d.y - pointer.y;
+        var near = Math.max(0, 1 - Math.sqrt(dx * dx + dy * dy) / 220);
+        ctx.globalAlpha = Math.min(0.85, 0.12 + near * 0.7 + beat * 0.12);
+        ctx.fillStyle = d.c;
+        ctx.font = (d.s * (1 + near * 0.5)) + "px serif";
+        ctx.fillText(d.ch, d.x, d.y);
       }
       requestAnimationFrame(tick);
-    }
+    };
 
-    window.addEventListener("resize", size);
     window.addEventListener("pointermove", function (e) { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+    window.addEventListener("resize", size);
     document.addEventListener("visibilitychange", function () {
-      running = !document.hidden && !reduced;
+      running = !document.hidden;
       if (running) requestAnimationFrame(tick);
     });
     size();
-    if (reduced) running = false; else requestAnimationFrame(tick);
+    requestAnimationFrame(tick);
   }
 
-  /* ---------- monthly or yearly prices ---------- */
-
-  var periodButtons = Array.prototype.slice.call(document.querySelectorAll("[data-period]"));
-  var priced = Array.prototype.slice.call(document.querySelectorAll(".level [data-m]"));
-  function setPeriod(period) {
-    priced.forEach(function (el) { el.textContent = el.getAttribute("data-" + period); });
-    periodButtons.forEach(function (b) {
-      var on = b.getAttribute("data-period") === period;
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  }
-  periodButtons.forEach(function (b) {
-    b.addEventListener("click", function () { setPeriod(b.getAttribute("data-period")); });
-  });
-
-  var year = document.getElementById("year");
-  if (year) year.textContent = String(new Date().getFullYear());
+  index = fromHash();
+  render(true);
 })();

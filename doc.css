@@ -1,11 +1,11 @@
-/* Plain reading pages: privacy and terms. Same palette as the main site, no effects. */
+/* Plain reading pages: privacy and terms. Same night-arcade palette as the main site, no effects. */
 
 :root {
-  --ink: #06080c;
-  --line: rgba(160, 190, 200, 0.14);
-  --text: #d9e2e5;
-  --dim: #8a979d;
-  --teal: #7fd1c7;
+  --ink: #120a22;
+  --line: rgba(255, 255, 255, 0.1);
+  --text: #f4efff;
+  --dim: #b7a9d6;
+  --teal: #b48cff;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
   --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -46,8 +46,7 @@ a:hover { color: #fff; }
   letter-spacing: 0.32em;
   text-transform: uppercase;
 }
-.brand svg { width: 30px; height: 30px; fill: none; stroke: var(--teal); stroke-width: 1.4; stroke-linecap: round; }
-.brand .dot { fill: var(--teal); stroke: none; }
+.brand img { width: 30px; height: 30px; border-radius: 8px; }
 
 .back {
   font-family: var(--mono);
@@ -80,7 +79,7 @@ h1 {
   font-weight: 400;
   font-size: clamp(38px, 6vw, 64px);
   line-height: 1.05;
-  color: #eef3f4;
+  color: #f4efff;
 }
 
 .dated { margin: 0 0 40px; color: var(--dim); font-size: 15px; }
@@ -93,11 +92,11 @@ h2 {
   font-weight: 400;
   font-size: 28px;
   line-height: 1.2;
-  color: #eef3f4;
+  color: #f4efff;
 }
 
-p { margin: 0 0 16px; color: #c3cfd3; }
-ul { margin: 0 0 16px; padding-left: 22px; color: #c3cfd3; }
+p { margin: 0 0 16px; color: #d9d0ee; }
+ul { margin: 0 0 16px; padding-left: 22px; color: #d9d0ee; }
 li { margin-bottom: 8px; }
 li::marker { color: var(--teal); }
 strong { color: var(--text); font-weight: 600; }
@@ -110,7 +109,7 @@ strong { color: var(--text); font-weight: 600; }
 }
 .short ul { margin-bottom: 0; }
 
-address { font-style: normal; color: #c3cfd3; }
+address { font-style: normal; color: #d9d0ee; }
 
 footer {
   padding: 26px clamp(20px, 4vw, 56px) 40px;

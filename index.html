@@ -3,231 +3,143 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mystiko: premium encrypted messaging | Sigalion Labs</title>
-<meta name="description" content="Mystiko is a premium encrypted messenger, exclusive to Android, with five encryption levels. The sender decides how long every message lives, and whether it travels through our relay or straight from phone to phone. Coming soon to Google Play.">
-<meta name="theme-color" content="#06080c">
+<title>Sigalion Labs: mobile games for Android</title>
+<meta name="description" content="Sigalion Labs is an independent games studio making small, bright puzzle games for Android. Our first game, Tune Tubes, is a color sorting puzzle where every finished tube brings in part of a classic song.">
+<meta name="theme-color" content="#120a22">
 <link rel="canonical" href="https://sigalionlabs.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Mystiko: premium encrypted messaging">
-<meta property="og:description" content="Five encryption levels. The sender decides how long every message lives. Exclusive to Android. Coming soon to Google Play.">
+<meta property="og:title" content="Sigalion Labs: mobile games for Android">
+<meta property="og:description" content="Tune Tubes: sort the colors, build the song. No lives, no timers.">
 <meta property="og:url" content="https://sigalionlabs.com/">
+<meta property="og:image" content="https://sigalionlabs.com/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<canvas id="veil" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
+<canvas id="notes" aria-hidden="true"></canvas>
+<div class="glow" aria-hidden="true"></div>
 <div class="wipe" aria-hidden="true"></div>
 
 <header class="top">
-  <a class="brand" href="#mystiko" data-go="0" aria-label="Sigalion Labs, first screen">
-    <svg class="sigil" viewBox="0 0 48 48" aria-hidden="true">
-      <circle cx="24" cy="24" r="21"/>
-      <path d="M11 27c4 4 22 4 26 0"/>
-      <path d="M24 6v29"/>
-      <circle class="dot" cx="24" cy="40" r="1.4"/>
-    </svg>
-    <span>Sigalion Labs</span>
+  <a class="brand" href="#studio" aria-label="Sigalion Labs, first screen">
+    <img src="favicon.svg" alt="" width="30" height="30">
+    <span><b>Sigalion</b> Labs</span>
   </a>
   <nav class="index" aria-label="Screens">
-    <a href="#mystiko" data-go="0"><i>01</i>Mystiko</a>
-    <a href="#circuit" data-go="1"><i>02</i>Closed circuit</a>
-    <a href="#sender" data-go="2"><i>03</i>The sender decides</a>
-    <a href="#levels" data-go="3"><i>04</i>Five levels</a>
-    <a href="#transit" data-go="4"><i>05</i>In transit</a>
-    <a href="#routes" data-go="5"><i>06</i>Two routes</a>
-    <a href="#access" data-go="6"><i>07</i>Access</a>
+    <a href="#studio"><i>01</i>Studio</a>
+    <a href="#tune-tubes"><i>02</i>Tune Tubes</a>
+    <a href="#plays"><i>03</i>How it plays</a>
+    <a href="#fair"><i>04</i>Fair play</a>
+    <a href="#games"><i>05</i>Games</a>
+    <a href="#hello"><i>06</i>Say hi</a>
   </nav>
 </header>
 
-<main id="deck" class="deck">
-  <div class="track">
+<main class="track">
 
-    <section class="panel" id="mystiko" aria-labelledby="h-mystiko">
-      <div class="scroll">
-        <div class="inner hero">
-          <p class="eyebrow reveal" style="--i:0">Sigalion Labs presents</p>
-          <h1 id="h-mystiko" class="display reveal" style="--i:1" data-scramble>Mystiko</h1>
-          <p class="greek reveal" style="--i:2">μυστικό <span>Greek: a secret</span></p>
-          <p class="lede reveal" style="--i:3">Premium encrypted messaging for people with something worth keeping quiet.</p>
-          <div class="cta reveal" style="--i:4">
-            <a class="button" href="https://play.google.com/store/apps/details?id=app.mystiko" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5z"/></svg>
-              <span>Google Play: coming soon</span>
-            </a>
-            <p class="platform">Exclusive to Android.</p>
+  <section class="panel" id="studio" aria-labelledby="h-studio">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">An independent games studio</p>
+      <h1 id="h-studio" class="display reveal" style="--i:1" data-scramble>Sigalion Labs</h1>
+      <p class="lead reveal" style="--i:2">We make small, bright puzzle games for Android. Easy to pick up, easy to put down, and they sound good while you play.</p>
+      <a class="btn reveal" style="--i:3" href="#tune-tubes">Meet our first game &rarr;</a>
+    </div>
+  </section>
+
+  <section class="panel" id="tune-tubes" aria-labelledby="h-tt">
+    <div class="inner split">
+      <div>
+        <p class="kicker reveal" style="--i:0">02 &middot; Coming soon to Google Play</p>
+        <h2 id="h-tt" class="display reveal rainbow" style="--i:1">Tune Tubes</h2>
+        <p class="lead reveal" style="--i:2"><strong>Sort the colors. Build the song.</strong><br>Pour each color into its own tube. Every tube you finish brings in another part of a classic tune.</p>
+        <a class="btn reveal" style="--i:3" href="https://play.google.com/store/apps/details?id=com.sigalionlabs.tunetubes" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.5v17l14-8.5z"/></svg>
+          Google Play: coming soon
+        </a>
+      </div>
+      <img class="phone reveal" style="--i:2" src="img/tune-tubes-phone.webp" width="600" height="1067" alt="Tune Tubes, level 1: a red layer pours from one tube into another while the song parts wait to play.">
+    </div>
+  </section>
+
+  <section class="panel" id="plays" aria-labelledby="h-plays">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">03 &middot; How it plays</p>
+      <h2 id="h-plays" class="title reveal" style="--i:1" data-scramble>Pour, listen, name it</h2>
+      <div class="cells">
+        <div class="cell reveal" style="--i:2">
+          <div class="demo mini" id="pour-demo" aria-hidden="true"></div>
+          <h3>Pour</h3>
+          <p>Tap a tube, then another. The top color pours across if it matches or the tube is empty.</p>
+        </div>
+        <div class="cell reveal" style="--i:3">
+          <div class="demo parts" id="parts-demo" aria-hidden="true">
+            <span class="part" data-color="#ffd36f">Melody</span>
+            <span class="part" data-color="#6fd0ff">Bass</span>
+            <span class="part" data-color="#ff6fa8">Drums</span>
           </div>
+          <h3>Listen</h3>
+          <p>Each finished color switches on a part of the song, until the whole tune is playing.</p>
+        </div>
+        <div class="cell reveal" style="--i:4">
+          <div class="demo guess" aria-hidden="true">&#9835;?</div>
+          <h3>Name it</h3>
+          <p>Guess the mystery song, then add it to your songbook. Daily puzzles and leaderboards keep it going.</p>
         </div>
       </div>
-      <button class="hint" data-next type="button">Swipe <span aria-hidden="true">→</span></button>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel" id="circuit" aria-labelledby="h-circuit">
-      <div class="scroll">
-        <div class="inner">
-          <p class="eyebrow reveal" style="--i:0"><b>02</b> Closed circuit</p>
-          <h2 id="h-circuit" class="title reveal" style="--i:1" data-scramble>Mystiko speaks only to Mystiko</h2>
-          <p class="lede reveal" style="--i:2">No phone number. No email address. No contact list. You are a 26-character ID, and you hand it to the people you choose.</p>
-          <ul class="grid four">
-            <li class="cell reveal" style="--i:3"><h3>Sealed in your hand</h3><p>Every message, photo and file is encrypted on your phone before it leaves, and opened only on the phone it was sent to.</p></li>
-            <li class="cell reveal" style="--i:4"><h3>One key, one message</h3><p>Each message is locked with a key that is used once. After your phone opens it, the key is destroyed. The message stays in your chat for as long as its sender allows, but a copy intercepted on the way can never be unlocked.</p></li>
-            <li class="cell reveal" style="--i:5"><h3>Sender unknown</h3><p>Your identity travels inside the sealed message. Our server passes it along without learning who wrote it.</p></li>
-            <li class="cell reveal" style="--i:6"><h3>Nothing for us to read</h3><p>We hold no key that opens your messages. If we are asked for them, sealed text is all there is.</p></li>
-          </ul>
-        </div>
+  <section class="panel" id="fair" aria-labelledby="h-fair">
+    <div class="inner split">
+      <div>
+        <p class="kicker reveal" style="--i:0">04 &middot; Fair play</p>
+        <h2 id="h-fair" class="title reveal" style="--i:1" data-scramble>No lives. No timers.</h2>
+        <p class="lead reveal" style="--i:2">Play as long as you like. Stuck? Undo, take a hint, or add a tube. Tune Tubes is free with ads between levels, and one purchase turns those ads off for good.</p>
       </div>
-    </section>
+      <div class="tubes reveal" style="--i:3" id="sort-demo" aria-hidden="true"></div>
+    </div>
+  </section>
 
-    <section class="panel" id="sender" aria-labelledby="h-sender">
-      <div class="scroll">
-        <div class="inner">
-          <p class="eyebrow reveal" style="--i:0"><b>03</b> The sender decides</p>
-          <h2 id="h-sender" class="title reveal" style="--i:1" data-scramble>Your words, your clock</h2>
-          <p class="lede reveal" style="--i:2">Destroying the key stops an intercepted copy from being opened. How long the message itself stays on screen is a separate choice, and it belongs to whoever wrote it. The choice holds on both phones.</p>
-          <ol class="clock">
-            <li class="reveal" style="--i:3"><span class="when">Once</span><h3>Delete after reading</h3><p>It stays closed until the reader taps it, then it is gone when they leave the chat.</p></li>
-            <li class="reveal" style="--i:4"><span class="when">5d</span><h3>Five days</h3><p>Removed from both phones five days after you sent it.</p></li>
-            <li class="reveal" style="--i:5"><span class="when">30d</span><h3>Thirty days</h3><p>Removed from both phones thirty days after you sent it.</p></li>
-            <li class="reveal" style="--i:6"><span class="when">∞</span><h3>No limit</h3><p>Kept until one of you deletes it.</p></li>
-          </ol>
-          <p class="aside reveal" style="--i:7"><strong>Take it back.</strong> Press and hold a message you sent and it is removed from both phones. Screenshots are blocked inside the app. A screen can still be photographed with another camera, and no app can prevent that.</p>
-        </div>
+  <section class="panel" id="games" aria-labelledby="h-games">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">05 &middot; Our games</p>
+      <h2 id="h-games" class="title reveal" style="--i:1" data-scramble>One out, more coming</h2>
+      <div class="games">
+        <a class="tile reveal" style="--i:2" href="#tune-tubes">
+          <img src="img/tune-tubes-feature.webp" width="1024" height="500" alt="Tune Tubes: sort the colors, build the song.">
+          <span class="tag">Tune Tubes &middot; coming soon</span>
+        </a>
+        <div class="tile soon reveal" style="--i:3"><b>?</b>Next game<br>in the works</div>
+        <div class="tile soon reveal" style="--i:4"><b>?</b>And another</div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="panel" id="levels" aria-labelledby="h-levels">
-      <div class="scroll">
-        <div class="inner wide">
-          <p class="eyebrow reveal" style="--i:0"><b>04</b> Five levels</p>
-          <h2 id="h-levels" class="title reveal" style="--i:1" data-scramble>Choose how deep it goes</h2>
-          <p class="lede reveal" style="--i:2">Every level keeps a message private today. Going deeper is about tomorrow: how much would have to go wrong before someone holding a recorded copy could ever read it.</p>
-          <ul class="why reveal" style="--i:3">
-            <li><b>A flaw is found.</b> If one cipher is ever weakened, a message protected by a second, unrelated design stays shut.</li>
-            <li><b>Computers change.</b> A quantum computer could one day undo the key exchange most of the internet relies on. Levels 4 and 5 add one built to resist it.</li>
-            <li><b>Time passes.</b> Traffic recorded now can be attacked years from now. The longer your words need to stay secret, the deeper you go.</li>
-          </ul>
-          <p class="lede small reveal" style="--i:3">Your level sets how the messages you send are sealed. Reading is free at every level.</p>
-          <div class="billing reveal" style="--i:4" role="group" aria-label="Billing period">
-            <button type="button" class="on" data-period="m" aria-pressed="true">Monthly</button>
-            <button type="button" data-period="y" aria-pressed="false">Yearly <em>save 20%</em></button>
-          </div>
-          <ol class="levels">
-            <li class="level reveal" style="--i:3; --c:#9aa5b8">
-              <span class="rank">α</span><h3>Standard</h3><p class="lvl">Level 1</p>
-              <p class="price"><b data-m="$1.99" data-y="$19.10">$1.99</b><span data-m="/ month" data-y="/ year">/ month</span></p>
-              <p class="per" data-m="or $19.10 a year" data-y="$1.59 a month, paid once a year">or $19.10 a year</p>
-              <p class="spec">X25519<br>AES-128-GCM</p>
-              <p class="note">Private against anyone today, with the kind of encryption that protects much of the web.</p>
-              <p class="for"><b>For</b> everyday conversations.</p>
-            </li>
-            <li class="level reveal" style="--i:4; --c:#6fb1ff">
-              <span class="rank">β</span><h3>Strong</h3><p class="lvl">Level 2</p>
-              <p class="price"><b data-m="$2.99" data-y="$28.70">$2.99</b><span data-m="/ month" data-y="/ year">/ month</span></p>
-              <p class="per" data-m="or $28.70 a year" data-y="$2.39 a month, paid once a year">or $28.70 a year</p>
-              <p class="spec">X25519<br>AES-256-GCM</p>
-              <p class="note">A key twice as long, the size governments require for their most sensitive material.</p>
-              <p class="for"><b>For</b> things that matter if they get out.</p>
-            </li>
-            <li class="level reveal" style="--i:5; --c:#7fd1c7">
-              <span class="rank">γ</span><h3>Stream</h3><p class="lvl">Level 3</p>
-              <p class="price"><b data-m="$4.99" data-y="$47.90">$4.99</b><span data-m="/ month" data-y="/ year">/ month</span></p>
-              <p class="per" data-m="or $47.90 a year" data-y="$3.99 a month, paid once a year">or $47.90 a year</p>
-              <p class="spec">X25519<br>ChaCha20-Poly1305</p>
-              <p class="note">A different cipher, designed separately from the standard one. A weakness found in one would not carry over to the other.</p>
-              <p class="for"><b>For</b> not betting on a single design.</p>
-            </li>
-            <li class="level reveal" style="--i:6; --c:#c79bff">
-              <span class="rank">δ</span><h3>Quantum</h3><p class="lvl">Level 4</p>
-              <p class="price"><b data-m="$9.99" data-y="$95.90">$9.99</b><span data-m="/ month" data-y="/ year">/ month</span></p>
-              <p class="per" data-m="or $95.90 a year" data-y="$7.99 a month, paid once a year">or $95.90 a year</p>
-              <p class="spec">X25519 + ML-KEM-768<br>AES-256-GCM</p>
-              <p class="note">Adds a second key exchange built to resist quantum computers. A message recorded today stays shut when those machines arrive.</p>
-              <p class="for"><b>For</b> secrets that must last for decades.</p>
-            </li>
-            <li class="level apex reveal" style="--i:7; --c:#ffc857">
-              <span class="rank">ε</span><h3>Maximum</h3><p class="lvl">Level 5</p>
-              <p class="price"><b data-m="$19.99" data-y="$191.90">$19.99</b><span data-m="/ month" data-y="/ year">/ month</span></p>
-              <p class="per" data-m="or $191.90 a year" data-y="$15.99 a month, paid once a year">or $191.90 a year</p>
-              <p class="spec">X25519 + ML-KEM-1024<br>AES-256-GCM over ChaCha20-Poly1305</p>
-              <p class="note">The strongest quantum-resistant exchange, and every message locked twice with two unrelated ciphers. Both would have to fail.</p>
-              <p class="for"><b>For</b> when nothing less will do.</p>
-            </li>
-          </ol>
-          <p class="fine reveal" style="--i:8">No level is known to be breakable today. Prices are in US dollars, billed through Google Play. A yearly plan costs 20% less than twelve monthly payments.</p>
-        </div>
+  <section class="panel" id="hello" aria-labelledby="h-hello">
+    <div class="inner">
+      <p class="kicker reveal" style="--i:0">06 &middot; Say hi</p>
+      <h2 id="h-hello" class="display small reveal" style="--i:1" data-scramble>Questions? Bugs?</h2>
+      <p class="lead reveal" style="--i:2">A real person reads every email.</p>
+      <a class="mail reveal" style="--i:3" href="mailto:support@sigalionlabs.com">support@sigalionlabs.com</a>
+      <div class="links reveal" style="--i:4">
+        <a href="tune-tubes-privacy.html">Tune Tubes privacy</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
       </div>
-    </section>
+      <p class="fine reveal" style="--i:5">&copy; 2026 Sigalion Labs, a Roo Management, Inc. company.</p>
+    </div>
+  </section>
 
-    <section class="panel" id="transit" aria-labelledby="h-transit">
-      <div class="scroll">
-        <div class="inner">
-          <p class="eyebrow reveal" style="--i:0"><b>05</b> In transit</p>
-          <h2 id="h-transit" class="title reveal" style="--i:1" data-scramble>What crosses the wire</h2>
-          <div class="wire reveal" style="--i:2" aria-hidden="true">
-            <div class="end"><span>Your phone</span><p id="wire-from"></p></div>
-            <div class="mid"><span>Our server</span><p id="wire-mid"></p></div>
-            <div class="end"><span>Their phone</span><p id="wire-to"></p></div>
-          </div>
-          <p class="lede reveal" style="--i:3">Between the two phones there is only sealed text. This is an illustration, and the real thing looks much the same to anyone watching.</p>
-          <ul class="grid two">
-            <li class="cell reveal" style="--i:4"><h3>What our server holds</h3><p>Your public keys, and sealed messages that have not been collected yet. Once a phone collects a message, it is deleted from the server. A message sent on the direct route is never held there at all.</p></li>
-            <li class="cell reveal" style="--i:5"><h3>What it never has</h3><p>Your private keys, your contacts' names, your chat history, or the lifespan you chose for a message. Those stay on your phone.</p></li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="routes" aria-labelledby="h-routes">
-      <div class="scroll">
-        <div class="inner wide">
-          <p class="eyebrow reveal" style="--i:0"><b>06</b> Two routes</p>
-          <h2 id="h-routes" class="title reveal" style="--i:1" data-scramble>You pick the road</h2>
-          <p class="lede reveal" style="--i:2">Every chat has two ways to deliver a message. You choose one for each chat and can change it whenever you like. Mystiko never changes it for you. The message is sealed the same way on both.</p>
-          <ul class="grid two">
-            <li class="cell reveal" style="--i:3"><h3>Through the relay</h3><p>Your sealed message waits on our server until the other phone collects it, for up to 30 days. It works at any hour, whether or not they have the app open, and neither of you learns the other's internet address. The cost: a sealed copy sits with us until it is picked up.</p></li>
-            <li class="cell reveal" style="--i:4"><h3>Direct</h3><p>Your phone connects to theirs and hands the message over. No copy waits on our server. The cost: you both need Mystiko open at the same moment, the other person can tell you are online, and the two phones can learn each other's internet address.</p></li>
-          </ul>
-          <ul class="why reveal" style="--i:5">
-            <li><b>If they are not there.</b> Nothing is sent, and you are told. Then you choose: send that message through the relay, or hold it on your own phone. A held message leaves by itself, phone to phone, the next time you both have Mystiko open.</li>
-            <li><b>If the network is in the way.</b> Some networks, mobile ones especially, will not let two phones connect. A direct link can then pass through a helper on our server. The helper forwards the sealed message as it goes by, cannot read it and keeps nothing. The chat says when a link runs this way, and you can switch the helper off.</li>
-            <li><b>What direct does not do.</b> It does not remove our server from the picture. The relay still introduces the two phones, and it still holds your public keys so people can write to you.</li>
-          </ul>
-          <p class="fine reveal" style="--i:6">The relay is the setting every chat starts with. Your phone answers a direct link only while Mystiko is open, and only for the people you have chosen to link with.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel" id="access" aria-labelledby="h-access">
-      <div class="scroll">
-        <div class="inner hero">
-          <p class="eyebrow reveal" style="--i:0"><b>07</b> Access</p>
-          <h2 id="h-access" class="display small reveal" style="--i:1" data-scramble>Say less</h2>
-          <p class="lede reveal" style="--i:2">Mystiko is exclusive to Android.</p>
-          <div class="cta reveal" style="--i:3">
-            <a class="button" href="https://play.google.com/store/apps/details?id=app.mystiko" rel="noopener">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5 20 12 6 20.5z"/></svg>
-              <span>Google Play: coming soon</span>
-            </a>
-          </div>
-          <footer class="foot reveal" style="--i:4">
-            <p class="links"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="mailto:support@sigalionlabs.com">support@sigalionlabs.com</a></p>
-            <p>This site sets no cookies and loads nothing from anyone else.</p>
-            <p>© <span id="year">2026</span> Sigalion Labs, a Roo Management, Inc. company. Google Play is a trademark of Google LLC.</p>
-          </footer>
-        </div>
-      </div>
-    </section>
-
-  </div>
 </main>
 
-<div class="controls" aria-label="Screen controls">
-  <button type="button" data-prev aria-label="Previous screen">←</button>
-  <p class="count" aria-live="polite"><b id="now">01</b><span>/ 07</span></p>
-  <button type="button" data-next aria-label="Next screen">→</button>
+<div class="controls">
+  <button type="button" data-prev aria-label="Previous screen">&larr;</button>
+  <span><b id="now">01</b> / 06</span>
+  <button type="button" data-next aria-label="Next screen">&rarr;</button>
 </div>
 
-<script src="app.js" defer></script>
+<script src="app.js"></script>
 </body>
 </html>
