@@ -1,4 +1,4 @@
-/* Sigalion Labs: night arcade. Six full-screen panels that slide sideways over a field of drifting notes. */
+/* Sigalion Labs: night arcade. Eight full-screen panels that slide sideways over a field of drifting notes. */
 
 :root {
   --bg: #120a22;
@@ -145,3 +145,20 @@ body.js .controls { position: fixed; z-index: 5; right: 28px; bottom: 22px; disp
   .phone { animation: none; }
   body.js .reveal { transition: none; }
 }
+
+/* store status and sponsors */
+.status { list-style: none; margin-top: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.status li { display: flex; align-items: center; gap: 10px; color: var(--dim); }
+.status li::before { content: ""; width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.status li.live { color: var(--ink); }
+.status li.live::before { background: var(--mint); box-shadow: 0 0 10px var(--mint); }
+.status li.soon::before { border: 2px solid var(--gold); }
+.gw { color: var(--sky); text-shadow: 0 0 40px rgba(111, 208, 255, 0.35); }
+.sponsors { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 30px; }
+.sponsor { display: flex; flex-direction: column; gap: 10px; text-decoration: none; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.03); border-radius: 18px; padding: 24px; transition: border-color 0.3s, box-shadow 0.3s; }
+.sponsor:hover, .sponsor:focus-visible { border-color: rgba(180, 140, 255, 0.5); box-shadow: 0 0 0 6px rgba(180, 140, 255, 0.12); }
+.sponsor b { font-size: 22px; }
+.sponsor span { color: var(--dim); font-size: 14px; line-height: 1.5; }
+.sponsor i { font-style: normal; color: var(--sky); font-size: 14px; margin-top: auto; }
+@media (max-width: 900px) { .sponsors { grid-template-columns: 1fr; } }
+.tile.gw-tile img { object-position: left center; }
