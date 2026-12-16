@@ -81,6 +81,7 @@ body.js .panel.on .reveal { opacity: 1; transform: none; }
 }
 .btn:hover, .btn:focus-visible { box-shadow: 0 0 0 6px rgba(180, 140, 255, 0.27); }
 .btn svg { width: 18px; height: 18px; }
+.btns { display: flex; flex-wrap: wrap; gap: 0 12px; }
 
 .split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 5vw; align-items: center; }
 .phone { width: min(300px, 70vw); height: auto; justify-self: center; border-radius: 28px; box-shadow: 0 0 80px rgba(138, 92, 255, 0.33); animation: float 6s ease-in-out infinite; }
