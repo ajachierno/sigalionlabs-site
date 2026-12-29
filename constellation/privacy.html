@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Constellation privacy policy</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #120a22; color: #d9d0ee; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { width: min(760px, 100%); margin: 0 auto; padding: 48px 24px 96px; }
+h1, h2 { color: #f4efff; font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; line-height: 1.2; }
+h1 { margin: 0 0 24px; font-size: 40px; }
+h2 { margin: 40px 0 12px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 26px; }
+p, ul { margin: 0 0 16px; }
+li { margin-bottom: 8px; }
+a { color: #b48cff; text-underline-offset: 3px; }
+.publisher { margin: 0 0 16px; color: #b7a9d6; font-size: 14px; }
+.button { display: inline-block; padding: 12px 22px; border: 1px solid #b48cff; border-radius: 8px; text-decoration: none; }
+</style>
+</head>
+<body>
+<main>
+<p class="publisher">Sigalion Labs</p>
+<h1>Constellation privacy policy</h1>
+<p>Effective December 28, 2026</p>
+<p>This policy covers the Constellation app for Android, published by Sigalion Labs.</p>
+<p>Constellation is free. Using it is free. Calls are charged by OpenRouter, a separate company, to your own OpenRouter account, and we receive no money from OpenRouter, from the company that runs the model, or from your calls.</p>
+<h2>Your Home Assistant</h2>
+<ul>
+  <li>You sign in on your Home Assistant's own login page. The app never sees your password.</li>
+  <li>The app reads the list of your entities, with their areas and devices.</li>
+  <li>The app reads the name of the Home Assistant user you signed in as, to show it in settings. It is not stored or sent anywhere else.</li>
+  <li>The app gets the voice tools that Home Assistant offers.</li>
+  <li>The app sends your Home Assistant the commands the voice runs.</li>
+  <li>Newer versions of Android ask for permission to find devices on your Wi-Fi. The app uses it only to find your Home Assistant and to reach the address you gave it.</li>
+  <li>The app tries your home address first, wherever your phone is, then your away address if the first does not answer. If either starts with http://, then on another network a different device at that address could be offered your Home Assistant sign-in. Only https:// on every address you save avoids this.</li>
+</ul>
+<h2>OpenRouter and the company that runs the model</h2>
+<ul>
+  <li>OpenRouter receives your OpenRouter key.</li>
+  <li>OpenRouter passes the content of your calls to the company that runs the model. For the models offered, that is OpenAI.</li>
+  <li>During a call, they receive the sound from your microphone, including background sound.</li>
+  <li>They receive the personality text and the voice you choose.</li>
+  <li>They receive the names and areas of your exposed devices.</li>
+  <li>They receive the names and descriptions of your exposed scripts.</li>
+  <li>They receive the results of what the voice does or looks up.</li>
+  <li>One look at your house sends them the state of every exposed device, including whether doors are locked or open.</li>
+  <li>They receive the date, the time and your time zone.</li>
+  <li>They receive the app's name.</li>
+  <li>OpenRouter also sees your phone's public IP address.</li>
+</ul>
+<h2>The sign-in pages we host</h2>
+<ul>
+  <li>Your Home Assistant, not your phone, fetches our page once each time you sign in. This confirms the app's return address.</li>
+  <li>GitHub, which hosts our site, sees your Home Assistant's public IP address when it does.</li>
+  <li>That page is plain, with no scripts, and it collects nothing.</li>
+  <li>After you approve the app on OpenRouter, OpenRouter returns to an address on our site. Your phone hands it straight to the app.</li>
+  <li>If your phone shows that page in a browser instead of handing it to the app, GitHub sees your phone's IP address and a one-time sign-in code.</li>
+  <li>The code is useless on its own, and it expires after 10 minutes.</li>
+  <li>Using the code also needs a secret that your phone keeps. It is never sent to our page or to GitHub; your phone sends it only to OpenRouter.</li>
+  <li>The page OpenRouter returns to has one short script. It only builds a link back to the app.</li>
+  <li>If you open our privacy policy, it loads in your browser, and GitHub sees your phone's IP address.</li>
+</ul>
+<h2>Themis Reviews</h2>
+<ul>
+  <li>Themis Reviews is a site run by the makers of this app. It earns from links on that site, not from this app or from calls.</li>
+  <li>Your phone contacts Themis Reviews only when you tap the banner. The site opens in your browser.</li>
+  <li>Once opened, the site sees your phone's IP address, like any website.</li>
+  <li>The link says you came from this app, so the site can count visits from the app.</li>
+  <li>The banner is stored in the app and loads nothing from the internet.</li>
+</ul>
+<h2>Web access</h2>
+<ul>
+  <li>Web access is off unless you turn it on.</li>
+  <li>With it on, when you ask something the voice looks up, the words of the search go from OpenRouter to Exa, a search company.</li>
+  <li>What Exa finds goes to the company that runs the model.</li>
+  <li>The model writes the search words, based on what you asked.</li>
+  <li>They can include names of your devices or rooms that the model knows from the call.</li>
+  <li>OpenRouter charges about $0.007 for each search, on top of the call, to your OpenRouter account, and we receive none of it.</li>
+  <li>With web access off, nothing is searched.</li>
+</ul>
+<p>The app refuses commands to locks, alarms and garage doors it can recognise, unless you allow them. A switch that opens a door looks like any other switch and is not caught. A web page can contain instructions, and could talk the voice into switching an ordinary device.</p>
+<h2>Stored on your phone</h2>
+<ul>
+  <li>Your OpenRouter key and Home Assistant sign-in are kept in your phone's secure key storage.</li>
+  <li>Your settings and the minutes used toward your daily limit are kept on your phone.</li>
+  <li>The app stores no audio and no transcript.</li>
+  <li>The app remembers which sign-in answers it has already used, without any code, key or token.</li>
+  <li>The app is left out of cloud backup.</li>
+  <li>The app sends no analytics, advertising identifier or crash reports.</li>
+</ul>
+<h2>Locks, alarms and garage doors</h2>
+<p>The app has a setting that allows commands to locks, alarms and garage doors. It is off unless you turn it on.</p>
+<ul>
+  <li>While this is off, the app refuses commands to locks, alarm panels, garage doors, gates and doors.</li>
+  <li>It also refuses anything on the same device as one of those, when the app can match both to the same device.</li>
+  <li>It refuses all scripts and scenes, because the app cannot see what they do.</li>
+  <li>It does not recognise a lock, door, garage door or gate that Home Assistant lists as a plain switch or button.</li>
+  <li>It does not recognise one listed as a cover with no type or with another type, such as a shutter.</li>
+  <li>It does not recognise things on the same device as a lock, alarm panel, door, garage door or gate that is not exposed to Assist, or things whose name fits more than one device, because the app cannot tell which device they belong to.</li>
+  <li>It does not recognise groups, automations or helpers that unlock or open something.</li>
+  <li>It knows nothing about anything that is not exposed to Assist.</li>
+</ul>
+<h2>Contact</h2>
+<p><a href="mailto:support@sigalionlabs.com">support@sigalionlabs.com</a></p>
+</main>
+</body>
+</html>

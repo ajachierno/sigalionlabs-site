@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.sigalionlabs.constellation",
+      "sha256_cert_fingerprints": ["83:6F:58:8D:B5:CD:A5:07:66:9B:FA:26:7C:8F:09:5D:DF:AE:51:F4:2E:49:32:18:3E:B0:DE:83:86:BE:91:9B"]
+    }
+  }
+]
