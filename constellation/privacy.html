@@ -37,21 +37,26 @@ a { color: #b48cff; text-underline-offset: 3px; }
   <li>The app gets the voice tools that Home Assistant offers.</li>
   <li>The app sends your Home Assistant the commands the voice runs.</li>
   <li>Newer versions of Android ask for permission to find devices on your Wi-Fi. The app uses it only to find your Home Assistant and to reach the address you gave it.</li>
-  <li>The app tries your home address first, wherever your phone is, then your away address if the first does not answer. If either starts with http://, then on another network a different device at that address could be offered your Home Assistant sign-in. Only https:// on every address you save avoids this.</li>
+  <li>The app tries your home address first, wherever your phone is, then your away address if the first does not answer. If either starts with http://, then on another network a different device at that address could be offered your Home Assistant sign-in. If that device refuses it, the app keeps your sign-in and tries your other address. Only https:// on every address you save avoids this.</li>
+  <li>With the app's requests, your Home Assistant receives the app's name, your phone's model, its Android version and its language.</li>
+  <li>Links to Home Assistant's instructions open home-assistant.io in your browser. That site then sees your phone's IP address, like any website.</li>
 </ul>
 <h2>OpenRouter and the company that runs the model</h2>
 <ul>
   <li>OpenRouter receives your OpenRouter key.</li>
   <li>OpenRouter passes the content of your calls to the company that runs the model. For the models offered, that is OpenAI.</li>
   <li>During a call, they receive the sound from your microphone, including background sound.</li>
-  <li>They receive the personality text and the voice you choose.</li>
+  <li>They receive the personality text and the voice you choose, and the instructions that the app and Home Assistant add.</li>
   <li>They receive the names and areas of your exposed devices.</li>
   <li>They receive the names and descriptions of your exposed scripts.</li>
   <li>They receive the results of what the voice does or looks up.</li>
   <li>One look at your house sends them the state of every exposed device, including whether doors are locked or open.</li>
   <li>They receive the date, the time and your time zone.</li>
-  <li>They receive the app's name.</li>
+  <li>OpenRouter receives the app's name and web address, which it uses to count usage as coming from the app.</li>
+  <li>Requests to OpenRouter also name the networking software the app is built with, and its version.</li>
   <li>OpenRouter also sees your phone's public IP address.</li>
+  <li>OpenRouter's pages for signing up, credit, keys, prices and approving the app open in your browser. OpenRouter then sees your phone's IP address there too.</li>
+  <li>The approval page is given the app's name, the address to return to and the suggested spending limit.</li>
 </ul>
 <h2>The sign-in pages we host</h2>
 <ul>
@@ -92,6 +97,7 @@ a { color: #b48cff; text-underline-offset: 3px; }
   <li>The app remembers which sign-in answers it has already used, without any code, key or token.</li>
   <li>The app is left out of cloud backup.</li>
   <li>The app sends no analytics, advertising identifier or crash reports.</li>
+  <li>The app asks Android's web view, which shows the app's screens, not to send its own usage and crash data to Google.</li>
 </ul>
 <h2>Locks, alarms and garage doors</h2>
 <p>The app has a setting that allows commands to locks, alarms and garage doors. It is off unless you turn it on.</p>
