@@ -26,7 +26,7 @@ a { color: #b48cff; text-underline-offset: 3px; }
 <main>
 <p class="publisher">Sigalion Labs</p>
 <h1>Constellation privacy policy</h1>
-<p>Effective December 28, 2026</p>
+<p>Effective December 29, 2026</p>
 <p>This policy covers the Constellation app for Android, published by Sigalion Labs.</p>
 <p>Constellation is free. Using it is free. Calls are charged by OpenRouter, a separate company, to your own OpenRouter account, and we receive no money from OpenRouter, from the company that runs the model, or from your calls.</p>
 <h2>Your Home Assistant</h2>
@@ -46,12 +46,14 @@ a { color: #b48cff; text-underline-offset: 3px; }
   <li>OpenRouter receives your OpenRouter key.</li>
   <li>OpenRouter passes the content of your calls to the company that runs the model. For the models offered, that is OpenAI.</li>
   <li>During a call, they receive the sound from your microphone, including background sound.</li>
-  <li>They receive the personality text and the voice you choose, and the instructions that the app and Home Assistant add.</li>
-  <li>They receive the names and areas of your exposed devices.</li>
+  <li>They receive the personality text and the voice you choose, and the instructions that the app adds.</li>
+  <li>OpenRouter and the company that runs the model receive the names and areas of your exposed devices.</li>
+  <li>Exposed means Home Assistant's voice assistant is allowed to use them. The voice sees no other devices.</li>
   <li>They receive the names and descriptions of your exposed scripts.</li>
+  <li>They receive the instructions that Home Assistant adds.</li>
   <li>They receive the results of what the voice does or looks up.</li>
   <li>One look at your house sends them the state of every exposed device, including whether doors are locked or open.</li>
-  <li>They receive the date, the time and your time zone.</li>
+  <li>When the voice asks your Home Assistant for the time, they receive the date, the time and your home's time zone.</li>
   <li>OpenRouter receives the app's name and web address, which it uses to count usage as coming from the app.</li>
   <li>Requests to OpenRouter also name the networking software the app is built with, and its version.</li>
   <li>OpenRouter also sees your phone's public IP address.</li>
@@ -60,8 +62,9 @@ a { color: #b48cff; text-underline-offset: 3px; }
 </ul>
 <h2>The sign-in pages we host</h2>
 <ul>
+  <li>Our site is hosted by GitHub, a separate company.</li>
   <li>Your Home Assistant, not your phone, fetches our page once each time you sign in. This confirms the app's return address.</li>
-  <li>GitHub, which hosts our site, sees your Home Assistant's public IP address when it does.</li>
+  <li>GitHub sees your Home Assistant's public IP address each time.</li>
   <li>That page is plain, with no scripts, and it collects nothing.</li>
   <li>After you approve the app on OpenRouter, OpenRouter returns to an address on our site. Your phone hands it straight to the app.</li>
   <li>If your phone shows that page in a browser instead of handing it to the app, GitHub sees your phone's IP address and a one-time sign-in code.</li>
@@ -88,7 +91,7 @@ a { color: #b48cff; text-underline-offset: 3px; }
   <li>OpenRouter charges about $0.007 for each search, on top of the call, to your OpenRouter account, and we receive none of it.</li>
   <li>With web access off, nothing is searched.</li>
 </ul>
-<p>The app refuses commands to locks, alarms and garage doors it can recognise, unless you allow them. A switch that opens a door looks like any other switch and is not caught. A web page can contain instructions, and could talk the voice into switching an ordinary device.</p>
+<p>The app refuses commands to locks, alarms and garage doors it can recognise, unless you allow them. A switch that opens a door looks like any other switch and is not caught. A web page can contain instructions and, if your home is connected, could talk the voice into switching an ordinary device.</p>
 <h2>Stored on your phone</h2>
 <ul>
   <li>Your OpenRouter key and Home Assistant sign-in are kept in your phone's secure key storage.</li>
