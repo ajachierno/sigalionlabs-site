@@ -61,7 +61,7 @@
     <li>The app receives a one-time code back and exchanges it for a sign-in token.</li>
     <li>The app stores the Home Assistant address you type, together with the sign-in token, encrypted on your phone.</li>
     <li>The app connects only to the Home Assistant address you give it.</li>
-    <li>It reads two things from Home Assistant. One is your Zigbee network settings, where it uses the channel. The other is your Zigbee device list, where it uses each device's power source to count mains and battery devices.</li>
+    <li>It reads two things from Home Assistant. One is your Zigbee network settings, where it uses the channel. Home Assistant's answer to that request also includes your Zigbee network key. The app ignores it and never saves or sends it. The other is your Zigbee device list, where it uses each device's power source to count mains and battery devices.</li>
     <li>It keeps the channel and the two counts in memory only. It does not save the device list.</li>
     <li>It never changes anything in Home Assistant.</li>
     <li>"Disconnect" removes the address and token from your phone and asks Home Assistant to revoke the token. If your server can't be reached then, they are still removed from your phone, and Home Assistant may still list the token until you delete it there.</li>
