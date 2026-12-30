@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zigbee Channel Helper privacy policy | Sigalion Labs</title>
+<meta name="description" content="What the Zigbee Channel Helper app reads, what it keeps on your phone, and what its optional Home Assistant connection does.">
+<meta name="theme-color" content="#120a22">
+<link rel="canonical" href="https://sigalionlabs.com/channel-helper/privacy.html">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../doc.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="/">
+    <img src="../favicon.svg" alt="" width="30" height="30">
+    <span>Sigalion Labs</span>
+  </a>
+  <a class="back" href="/">Sigalion Labs home</a>
+</header>
+
+<main>
+  <p class="eyebrow">Zigbee Channel Helper</p>
+  <h1>Privacy policy</h1>
+  <p class="dated">Effective December 29, 2026</p>
+
+  <p>Zigbee Channel Helper is a free app for Android, published by Sigalion Labs, the app studio of Roo Management, Inc. ("we"). This policy covers the Zigbee Channel Helper app.</p>
+
+  <div class="short">
+    <ul>
+      <li>There is no account, ad service, analytics or crash reporting.</li>
+      <li>Your Wi-Fi scans stay on your phone. We never receive them.</li>
+      <li>The Home Assistant connection is off unless you set it up.</li>
+      <li>We don't sell or share your data. We don't collect any.</li>
+    </ul>
+  </div>
+
+  <h2>Location permission</h2>
+  <p>Android only lets an app list nearby Wi-Fi networks if it has the location permission. The app asks for precise location for that reason only. It does not read, store or send where you are.</p>
+
+  <h2>What the app reads</h2>
+  <p>When you scan a room, the app reads these details for each nearby Wi-Fi network:</p>
+  <ul>
+    <li>the network name,</li>
+    <li>its hardware address (BSSID),</li>
+    <li>its channel and frequency,</li>
+    <li>its channel width,</li>
+    <li>its signal strength.</li>
+  </ul>
+  <p>It also checks which network your phone is connected to, so it can mark that one as yours.</p>
+
+  <h2>What stays on your phone</h2>
+  <p>The app saves your scans in one file on your phone. The file holds the network details above, the room names you type, the time of each scan, your hub choice and your channel settings.</p>
+  <p>The app does not send this file anywhere. It is left out of Android cloud backup and device-to-device transfer. "Start over" deletes it. Uninstalling the app deletes it too.</p>
+
+  <h2>Home Assistant (optional)</h2>
+  <p>Nothing in this section happens unless you set up the connection.</p>
+  <ul>
+    <li>You sign in on your own Home Assistant's login page. The app never sees your password.</li>
+    <li>The app keeps a sign-in token on your phone, encrypted.</li>
+    <li>The app connects only to the Home Assistant address you give it.</li>
+    <li>It reads your Zigbee network's channel.</li>
+    <li>It reads the list of your Zigbee devices, to count how many run on mains power and how many on battery.</li>
+    <li>It never changes anything in Home Assistant.</li>
+    <li>"Disconnect" removes the token from your phone and asks Home Assistant to revoke it. If Home Assistant can't be reached then, it may keep the token on its side.</li>
+  </ul>
+  <p>If the address you give starts with http:// and not https://, the connection is not encrypted, and others on the same network could read your sign-in token.</p>
+
+  <h2>Sponsor banner</h2>
+  <p>Each screen has a "Sponsored by Themis Reviews" link at the bottom. Themis Reviews is a smart home review site run by the makers of this app. It earns from links on that site, not from this app.</p>
+  <p>The banner is a plain link. It opens themisreviews.com in your browser with <code>?utm_source=channel-helper</code> on the address, which tells the site that the visit came from this app. The app itself sends nothing. Once you are on that site, its own privacy policy applies.</p>
+
+  <h2>Other links</h2>
+  <p>The app has links to this policy and to the instructions published by hub makers. They open in your browser, and the site you visit sees your IP address, like any website.</p>
+
+  <h2>Our website</h2>
+  <p>The app's web pages are hosted by GitHub, which, like any web host, processes the IP address of a device requesting a page. When you sign in to Home Assistant from the app, your Home Assistant fetches our <a href="./">Zigbee Channel Helper page</a> to confirm the app's return address, so GitHub sees your Home Assistant's public IP address.</p>
+
+  <h2>Deleting your data</h2>
+  <p>Tap "Start over" to delete your scans and settings. Tap "Disconnect" to remove the Home Assistant token. Uninstalling the app deletes everything it stored on your phone.</p>
+
+  <h2>Children</h2>
+  <p>Zigbee Channel Helper is not directed at children under 13. We receive no personal information from the app about anyone.</p>
+
+  <h2>Email</h2>
+  <p>If you write to us, we receive your email address and whatever you put in the message. We use it only to answer you.</p>
+
+  <h2>No affiliation</h2>
+  <p>Zigbee Channel Helper is not affiliated with or endorsed by the Connectivity Standards Alliance, Home Assistant, Nabu Casa or Zigbee2MQTT.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If this policy changes, we will post the new version at this address and update the effective date.</p>
+
+  <h2>Contact</h2>
+  <address>
+    Sigalion Labs<br>
+    Roo Management, Inc.<br>
+    3225 McLeod Dr., Suite 100<br>
+    Las Vegas, NV 89121<br>
+    <a href="mailto:support@sigalionlabs.com">support@sigalionlabs.com</a>
+  </address>
+</main>
+
+<footer>
+  <a href="/">Sigalion Labs</a><a href="./">Zigbee Channel Helper</a><a href="../privacy.html">Privacy</a><a href="../terms.html">Terms</a>
+  <span>&copy; 2026 Sigalion Labs, a Roo Management, Inc. company.</span>
+</footer>
+
+</body>
+</html>
