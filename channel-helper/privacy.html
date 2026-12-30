@@ -57,14 +57,16 @@
   <h2>Home Assistant (optional)</h2>
   <p>Nothing in this section happens unless you set up the connection.</p>
   <ul>
-    <li>You sign in on your own Home Assistant's login page. The app never sees your password.</li>
-    <li>The app keeps a sign-in token on your phone, encrypted.</li>
+    <li>Sign-in uses your own web browser, on your own Home Assistant's login page. The app never sees your password.</li>
+    <li>The app receives a one-time code back and exchanges it for a sign-in token.</li>
+    <li>The app stores the Home Assistant address you type, together with the sign-in token, encrypted on your phone.</li>
     <li>The app connects only to the Home Assistant address you give it.</li>
-    <li>It reads your Zigbee network's channel.</li>
-    <li>It reads the list of your Zigbee devices, to count how many run on mains power and how many on battery.</li>
+    <li>It reads two things from Home Assistant. One is your Zigbee network settings, where it uses the channel. The other is your Zigbee device list, where it uses each device's power source to count mains and battery devices.</li>
+    <li>It keeps the channel and the two counts in memory only. It does not save the device list.</li>
     <li>It never changes anything in Home Assistant.</li>
-    <li>"Disconnect" removes the token from your phone and asks Home Assistant to revoke it. If Home Assistant can't be reached then, it may keep the token on its side.</li>
+    <li>"Disconnect" removes the address and token from your phone and asks Home Assistant to revoke the token. If your server can't be reached then, they are still removed from your phone, and Home Assistant may still list the token until you delete it there.</li>
   </ul>
+  <p>During sign-in, your Home Assistant server fetches this app's page, <a href="https://sigalionlabs.com/channel-helper/">https://sigalionlabs.com/channel-helper/</a>, to confirm where to send you back. That request comes from your server, not from the app, and carries no account details. GitHub hosts that page, so GitHub sees your server's public IP address.</p>
   <p>If the address you give starts with http:// and not https://, the connection is not encrypted, and someone on the same network could read your password and sign-in token.</p>
 
   <h2>Sponsor banner</h2>
@@ -75,10 +77,10 @@
   <p>The app has links to this policy and to the instructions published by hub makers. They open in your browser, and the site you visit sees your IP address, like any website.</p>
 
   <h2>Our website</h2>
-  <p>The app's web pages are hosted by GitHub, which, like any web host, processes the IP address of a device requesting a page. When you sign in to Home Assistant from the app, your Home Assistant fetches our <a href="./">Zigbee Channel Helper page</a> to confirm the app's return address, so GitHub sees your Home Assistant's public IP address.</p>
+  <p>The app's web pages are hosted by GitHub, which, like any web host, processes the IP address of a device requesting a page.</p>
 
   <h2>Deleting your data</h2>
-  <p>Tap "Start over" to delete your scans and settings. Tap "Disconnect" to remove the Home Assistant token. Uninstalling the app deletes everything it stored on your phone.</p>
+  <p>Tap "Start over" to delete your scans and settings. Tap "Disconnect" to remove the Home Assistant address and token. Uninstalling the app deletes everything it stored on your phone.</p>
 
   <h2>Children</h2>
   <p>Zigbee Channel Helper is not directed at children under 13. We receive no personal information from the app about anyone.</p>
